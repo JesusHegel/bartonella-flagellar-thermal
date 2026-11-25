@@ -23,7 +23,12 @@ done
 [ $falta -eq 0 ] || { echo "Faltan programas. ¿Activaste el entorno? (conda activate bartonella)"; exit 1; }
 
 echo "== Borrando salidas anteriores =="
-rm -rf "${DIR_RES:?}" "${DIR_FIG:?}" "${DIR_INT:?}" "${DIR_REG:?}"
+rm -rf "${DIR_RES:?}" "${DIR_FIG:?}" "${DIR_INT:?}"
+# De registros/ se borran solo los .log, que son los unicos que esta tuberia
+# regenera (ver correr(), mas abajo). Los registros manuales de calidad estan
+# versionados en git y ningun script los vuelve a crear, asi que borrar la
+# carpeta entera los destruia en cada corrida completa.
+rm -f "${DIR_REG:?}"/*.log
 source scripts/rutas.sh          # vuelve a crear las carpetas vacias
 
 correr() {                        # correr <script>  -> registros/<script>.log

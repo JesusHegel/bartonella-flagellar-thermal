@@ -289,9 +289,14 @@ f5 <- ggplot() +
                   size = 2, colour = TINTA, segment.size = 0.2, segment.colour = EJE,
                   max.overlaps = Inf, box.padding = 0.15, min.segment.length = 0.2, seed = 42,
                   max.time = Inf, max.iter = 10000) +  # sin techo de reloj: el corte es solo
-                  # por iteraciones, que es lo que lo vuelve reproducible
-  # Aun asi, ggrepel 0.9.8 puede colocar algunas etiquetas en otra posicion entre
-  # corridas (comprobado: misma disposicion de la red, dos versiones del dibujo).
+                  # por iteraciones
+  # ADVERTENCIA: la figura 5 NO es reproducible todavia. ggrepel 0.9.8 alterna
+  # entre dos colocaciones de etiquetas (md5 d682f041 y 004a8031, comprobado en
+  # varias corridas el 25 de noviembre de 2026). La red si es determinista:
+  # igraph con set.seed(42) y layout_with_fr da coordenadas identicas en 3 de 3
+  # corridas (suma 1386.954249696907), asi que la causa esta en ggrepel y no en
+  # igraph. Pendiente de resolver. Los datos de la figura son correctos, solo
+  # varia la posicion de algunas etiquetas.
   scale_fill_manual(values = c(Flagelar = FLAG, Chaperona = CHAP, "Otro reprimido" = GRIS_O, "Otro inducido" = GRIS), name = NULL) +
   scale_shape_manual(values = c(Flagelar = 25, Chaperona = 24, "Otro reprimido" = 25, "Otro inducido" = 24), name = NULL) +
   scale_alpha_continuous(range = c(0.15, 0.7), name = "Puntaje STRING") +

@@ -297,11 +297,22 @@ inseparables en este diseño.
 `lfcShrink(type="ashr")`. Universo deduplicado: **1 138** identificadores de
 proteína únicos.
 
+La referencia de la serie térmica es **30 °C** (cambiada el 25 de noviembre de
+2026, a pedido del profesor). Es la única condición en la que la temperatura no
+cambió: las tres salen de placas de cuatro días a 30 °C y se trasladan 2 h, de
+modo que Pl25 venía de bajar cinco grados y Pl37 de subir siete. Usar 25 °C como
+referencia era medir contra un estado también perturbado. El contraste 37 frente
+a 25 se conserva porque es la transición real del ciclo de vida, del vector al
+hospedero. Ninguna cifra cambió de valor, solo de signo: el contraste es la misma
+prueba en la otra dirección, con padj idéntico (comprobado, desviación máxima
+0,000e+00 en ambos).
+
 | Contraste | padj<0,05 | padj<0,05 y \|LFC\|>1 | Flagelares sig. |
 |---|---|---|---|
 | Global 37 vs 25 | 538 | 214 | 30 / 31 |
 | **Restringido 37 vs 25** | **488** | **207** | **31 / 31** |
-| Restringido 30 vs 25 | 423 | 146 | 30 / 31 |
+| Restringido 25 vs 30 | **423** | **146** | **30 / 31** |
+| Restringido 37 vs 30 | **128** | **21** | **1 / 31** |
 | Restringido pH06 vs pH08 | 375 | 74 | **6 / 31** |
 
 Umbral formal (`results(lfcThreshold=1)`): 49 significativos, 7 flagelares.
@@ -385,8 +396,14 @@ y DnaK (×1,7) ya suben entre 25 y 30 °C (razones entre las medias de la tabla)
 Los dos programas tienen perfiles térmicos distintos; los datos no permiten
 afirmar que uno preceda al otro.
 
-Lectura correcta: la expresión flagelar es **máxima a 25 °C** y ya está
-reprimida a 30 °C, sin descenso adicional a 37 °C.
+Lectura correcta, con 30 °C como referencia: el conjunto flagelar está
+encendido a 25 °C (30 de 31 significativos, 29 de ellos por encima de la
+base) y a 37 °C es indistinguible de la base (1 de 31). Dicho de otro modo,
+la transición se completa antes de los 30 °C y no avanza después.
+
+A 37 frente a 30 °C cambian 128 genes del genoma y solo 1 es flagelar. Los
+flagelares están ahí subrepresentados, así que no es falta de detección: no hay
+cambio que detectar.
 
 ---
 
@@ -555,6 +572,14 @@ decimales) y las listas de genes de STRING (flgA antes que RS05045). Con el
 orden "C", la corrida completa del 26-09-2026 dio **38 de 38 tablas idénticas
 byte a byte** a las publicadas, y lo mismo desde un clon nuevo del repositorio.
 
+> **Nota del 25 de noviembre de 2026.** Las secciones 12d, 12e y 12f son el
+> registro de las réplicas tal como se corrieron, con los nombres de contraste
+> que tenían ese día. El contraste que aquí aparece como "30 vs 25" se renombró
+> después a "25 vs 30", al cambiar la referencia de la serie térmica a 30 °C a
+> pedido del profesor. Es la misma prueba en la otra dirección: los valores
+> absolutos y los padj son idénticos y solo cambia el signo del log2 del cambio,
+> así que las cifras de estas secciones siguen siendo válidas tal como están.
+> Estos registros no se reescriben.
 ## 12d. Réplica desde el SRA (nivel 2, 26 de septiembre de 2026)
 
 `scripts/replica_nivel_2.sh` en la computadora de referencia: descarga de las
@@ -876,16 +901,27 @@ temperatura (sección 8), no entran: su anotación no contiene las palabras clav
 
 - Mapa de calor: puntuación Z por gen de `vst(blind = FALSE)` del modelo de
   12 muestras, en las dos réplicas de Pl25, Pl30 y Pl37.
-- Curva térmica: log2 del cambio respecto a 25 °C (contrastes 30 frente a 25 y
-  37 frente a 25). Medianas:
+- Curva térmica: log2 del cambio respecto a **30 °C**, la única condición en la
+  que la temperatura no cambió (contrastes 25 frente a 30 y 37 frente a 30).
+  Las tres son traslados independientes de 2 h y no un curso temporal, así que
+  los puntos no se unen con líneas. Medianas:
 
 | Grupo | 25 °C | 30 °C | 37 °C |
 |---|---|---|---|
-| Flagelares (n = 31) | 0 | −1,594 | −1,293 |
-| Chaperonas (n = 14) | 0 | +0,394 | +0,839 |
+| Flagelares (n = 31) | **+1,594** | 0 | **+0,141** |
+| Chaperonas (n = 14) | **−0,394** | 0 | **+0,202** |
 
-A 30 °C, 30 de los 31 flagelares tienen log2 del cambio negativo, y 3 de las 14
-chaperonas.
+A 25 °C, 30 de los 31 flagelares quedan por encima de la base de 30 °C.
+
+La mediana de las chaperonas a 37 °C (+0,202) está diluida por la propia
+definición de la categoría, que se armó por palabras clave sobre el producto
+anotado y por eso mezcla chaperonas de choque térmico (GroEL, GroES, DnaK, DnaJ,
+ClpB, HtpX) con otras que no tienen relación con la temperatura (Hfq, SecB, la
+chaperona de cobre PCu(A)C, ATP12 y una de familia de secreción tipo III). La
+cola superior del grupo llega a **+2.884**. La categoría no se recorta,
+porque se declaró antes de ver ningún resultado; el argumento de los dos
+programas se sostiene por la forma de las dos curvas, una que satura y otra
+monótona, no por la magnitud de la mediana de las chaperonas.
 
 **Figura 5.** De los 195 genes con cambio mayor a 2 veces e identificador en
 STRING (sección 14), se dibujan los **163 con al menos una arista**; **697
