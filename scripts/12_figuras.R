@@ -243,20 +243,25 @@ f4a <- ggplot(hz, aes(replica, nombre, fill = pmax(pmin(z, 2), -2))) +
         strip.placement = "outside", strip.text.y.left = element_text(angle = 90),
         legend.position = "bottom", panel.spacing = unit(1, "mm"))
 
-cv <- rbind(data.frame(nombre = h$nombre, grupo = h$grupo, t = 25, lfc = 0),
-            data.frame(nombre = h$nombre, grupo = h$grupo, t = 30, lfc = h$log2FC_30vs25),
-            data.frame(nombre = h$nombre, grupo = h$grupo, t = 37, lfc = h$log2FC_37vs25))
+# La referencia es 30 C, la unica condicion en la que la temperatura no cambio:
+# las tres son traslados independientes de 2 h desde placas de 4 dias a 30 C.
+# Por eso NO se unen con lineas, que harian leer un curso temporal inexistente.
+cv <- rbind(data.frame(nombre = h$nombre, grupo = h$grupo, t = 25, lfc = h$log2FC_25vs30),
+            data.frame(nombre = h$nombre, grupo = h$grupo, t = 30, lfc = 0),
+            data.frame(nombre = h$nombre, grupo = h$grupo, t = 37, lfc = h$log2FC_37vs30))
 cv$grupo <- factor(cv$grupo, levels = levels(hz$grupo))
 med <- aggregate(lfc ~ grupo + t, cv, median)
 col_g <- setNames(c(FLAG, CHAP), levels(hz$grupo))
-f4b <- ggplot(cv, aes(t, lfc, colour = grupo)) +
+sep <- function(gr) ifelse(gr == levels(cv$grupo)[1], -0.6, 0.6)
+cv$x <- cv$t + sep(cv$grupo); med$x <- med$t + sep(med$grupo)
+f4b <- ggplot(cv, aes(x, lfc, colour = grupo)) +
   geom_hline(yintercept = 0, colour = EJE, linewidth = 0.3) +
-  geom_line(aes(group = nombre), linewidth = 0.3, alpha = 0.35) +
-  geom_line(data = med, linewidth = 1.2) +
-  geom_point(data = med, size = 2.2, shape = 21, fill = "white", stroke = 1) +
+  geom_point(size = 0.9, alpha = 0.45) +
+  geom_point(data = med, size = 3.4, shape = 21, fill = "white", stroke = 1.3) +
   scale_colour_manual(values = col_g, name = NULL) +
-  scale_x_continuous(breaks = c(25, 30, 37), labels = temp) +
-  labs(x = "Temperatura de cultivo", y = expression(log[2]~"del cambio respecto a 25 °C"), tag = "B") +
+  scale_x_continuous(breaks = c(25, 30, 37),
+                     labels = c("25 °C", "30 °C\n(referencia)", "37 °C")) +
+  labs(x = "Temperatura de cultivo", y = expression(log[2]~"del cambio respecto a 30 °C"), tag = "B") +
   tema + theme(legend.position = "bottom", legend.direction = "vertical")
 guardar(juntar(f4a, f4b, anchos = c(1.25, 1)), "figura_4_flagelares_y_chaperonas", 180, 165)
 cat("    medianas de la curva:\n"); print(med, row.names = FALSE)

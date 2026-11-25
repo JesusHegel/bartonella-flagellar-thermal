@@ -1,0 +1,51 @@
+Muestras: 12  transcritos: 1186 
+Niveles de cond: Pl25, Pl30, Pl37, pH06, pH07, pH08 
+Genes flagelares por anotacion: 31  transcritos emparejados: 31 
+
+Transcritos con valor q: 1184 
+
+Mas alto en liquido : 144 transcritos
+Mas alto en placa   : 101 transcritos
+
+=== ENRIQUECIMIENTO DEL CONJUNTO FLAGELAR ===
+mas alto en liquido    27 de 31 flagelares en  144 de 1184  p = 4.113e-22
+mas alto en placa       0 de 31 flagelares en  101 de 1184  p = 1
+
+log2FC mediano  flagelares: +1.566   resto: -0.015
+Wilcoxon una cola (flagelares mas altos): p = 5.992e-17
+
+=== CONJUNTO FLAGELAR, LIQUIDO FRENTE A PLACA ===
+locus                    log2FC        padj
+BARBAKC583_RS05605       +3.310    9.73e-25
+BARBAKC583_RS05580       +2.909       1e-18
+BARBAKC583_RS07245       +2.719    7.21e-09
+BARBAKC583_RS05590       +2.552    1.79e-20
+BARBAKC583_RS05045       +2.453     9.2e-14
+BARBAKC583_RS05465       +2.417    2.66e-14
+BARBAKC583_RS05510       +2.237    1.24e-16
+BARBAKC583_RS05445       +2.136    8.28e-11
+BARBAKC583_RS05635       +2.091    1.97e-06
+BARBAKC583_RS05595       +2.086    5.89e-12
+BARBAKC583_RS05575       +2.040    4.53e-05
+BARBAKC583_RS05585       +2.037    3.54e-12
+BARBAKC583_RS05600       +2.024    1.59e-18
+BARBAKC583_RS05560       +1.950    6.23e-08
+BARBAKC583_RS05570       +1.638    1.26e-07
+BARBAKC583_RS05615       +1.566    4.67e-05
+BARBAKC583_RS05425       +1.438    7.21e-09
+BARBAKC583_RS05435       +1.309    1.28e-06
+BARBAKC583_RS05470       +1.214    3.13e-07
+BARBAKC583_RS05690       +1.180    8.18e-07
+BARBAKC583_RS05555       +1.010     0.00146
+BARBAKC583_RS05430       +0.908     0.00275
+BARBAKC583_RS05420       +0.830     0.00722
+BARBAKC583_RS05620       +0.712     0.00522
+BARBAKC583_RS05495       +0.697    0.000508
+BARBAKC583_RS05490       +0.634     0.00574
+BARBAKC583_RS05485       +0.576      0.0061
+BARBAKC583_RS05550       +0.539      0.0668
+BARBAKC583_RS05640       +0.441      0.0617
+BARBAKC583_RS05685       +0.245         0.4
+BARBAKC583_RS04185       -0.231       0.396
+
+Tabla: resultados/condiciones/solido_vs_liquido.csv 

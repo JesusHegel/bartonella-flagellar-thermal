@@ -17,7 +17,7 @@ dds12 <- readRDS(int("dds_12_muestras.rds"))
 ed <- function(nombre) read.csv(res("expresion_diferencial", nombre), row.names = 1)
 r_global <- ed("37C_vs_25C_modelo_23_muestras.csv")
 r37_25   <- ed("37C_vs_25C.csv")
-r30_25   <- ed("30C_vs_25C.csv")
+r25_30   <- ed("25C_vs_30C.csv")
 r37_30   <- ed("37C_vs_30C.csv")
 r_ph     <- ed("pH6_vs_pH8.csv")
 wp <- r_global$wp
@@ -35,7 +35,7 @@ contar <- function(r, etiqueta) data.frame(definicion = etiqueta,
   flag_padj05        = sum(r$padj[g] < 0.05, na.rm = TRUE),
   flag_padj05_lfc1   = sum(r$padj[g] < 0.05 & abs(r$log2FoldChange[g]) > 1, na.rm = TRUE))
 tb <- rbind(contar(r_global, "global 37vs25"), contar(r37_25, "restringido 37vs25"),
-            contar(r30_25, "restringido 30vs25"), contar(r_ph, "restringido pH06vspH08"))
+            contar(r25_30, "restringido 25vs30"), contar(r_ph, "restringido pH06vspH08"))
 cat("--- CONTEOS BAJO CADA DEFINICION ---\n"); print(tb)
 write.csv(tb, res("robustez", "genes_significativos_por_umbral.csv"), row.names = FALSE)
 
@@ -60,7 +60,7 @@ write.csv(mg, res("robustez", "modelo_global_vs_restringido.csv"), row.names = F
 
 # ---- Curva 25 / 30 / 37 C ----
 c31 <- data.frame(locus = fl$lt, producto = fl$prod,
-  L30v25 = round(r30_25$log2FoldChange[g], 2), p30v25 = signif(r30_25$padj[g], 2),
+  L30v25 = round(r25_30$log2FoldChange[g], 2), p30v25 = signif(r25_30$padj[g], 2),
   L37v25 = round(r37_25$log2FoldChange[g], 2), p37v25 = signif(r37_25$padj[g], 2),
   L37v30 = round(r37_30$log2FoldChange[g], 2), p37v30 = signif(r37_30$padj[g], 2))
 c31 <- c31[order(c31$L37v25), ]

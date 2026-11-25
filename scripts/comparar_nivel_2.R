@@ -53,7 +53,7 @@ de <- function(dir, f) {        # contraste de DESeq2 con el locus de cada trans
 leer <- function(dir, sub, f) read.csv(file.path(dir, sub, f), stringsAsFactors = FALSE)
 
 cifras <- function(dir) {
-  t  <- de(dir, "37C_vs_25C.csv"); t30 <- de(dir, "30C_vs_25C.csv"); t3730 <- de(dir, "37C_vs_30C.csv")
+  t  <- de(dir, "37C_vs_25C.csv"); t30 <- de(dir, "25C_vs_30C.csv"); t3730 <- de(dir, "37C_vs_30C.csv")
   ph <- de(dir, "pH6_vs_pH8.csv"); gl <- de(dir, "37C_vs_25C_modelo_23_muestras.csv")
   fl <- t$locus %in% flag
   hy <- leer(dir, "enriquecimiento", "enriquecimiento_hipergeometrico.csv")
@@ -69,8 +69,8 @@ cifras <- function(dir) {
     "37 vs 25: flagelares inducidos"                = sum(t$sig & fl & t$log2FoldChange > 0),
     "Modelo de 23 muestras: significativos"         = sum(gl$sig),
     "Modelo de 23 muestras: flagelares significativos" = sum(gl$sig & gl$locus %in% flag),
-    "30 vs 25: significativos"                      = sum(t30$sig),
-    "30 vs 25: flagelares significativos"           = sum(t30$sig & t30$locus %in% flag),
+    "25 vs 30: significativos"                      = sum(t30$sig),
+    "25 vs 30: flagelares significativos"           = sum(t30$sig & t30$locus %in% flag),
     "37 vs 30: flagelares no significativos"        = sum(!t3730$sig & t3730$locus %in% flag),
     "pH 6 vs 8: significativos"                     = sum(ph$sig),
     "pH 6 vs 8: flagelares significativos"          = sum(ph$sig & ph$locus %in% flag),
@@ -99,7 +99,7 @@ print(data.frame(cifra = B$cifra, publicado = escribir(B$publicado), desde_sra =
 write.csv(B, file.path(SRA_R, "comparacion_con_publicado.csv"), row.names = FALSE)
 
 cat("\n=== GENES QUE CAMBIAN DE SIGNIFICANCIA (padj<0,05) ===\n")
-for (f in c("37C_vs_25C.csv", "30C_vs_25C.csv", "37C_vs_30C.csv", "pH6_vs_pH8.csv", "37C_vs_25C_modelo_23_muestras.csv")) {
+for (f in c("37C_vs_25C.csv", "25C_vs_30C.csv", "37C_vs_30C.csv", "pH6_vs_pH8.csv", "37C_vs_25C_modelo_23_muestras.csv")) {
   p <- de(PUB_R, f); s <- de(SRA_R, f)[rownames(p), ]
   cambian <- p$locus[p$sig != s$sig]
   ok <- !is.na(p$log2FoldChange) & !is.na(s$log2FoldChange)

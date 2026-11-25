@@ -1,0 +1,31 @@
+Proteinas de Dichter asignadas por secuencia: 22
+
+consulta           locus                log2FC       padj  reprimida seroreactiva
+dic11_flagelina    BARBAKC583_RS05045   -2.007   8.72e-11         si no
+dic19_pap31        BARBAKC583_RS05920   -1.615   1.56e-05         si si
+dic15_autoC        BARBAKC583_RS05525   -1.468   4.21e-05         si si
+dic17_flgH         BARBAKC583_RS05560   -1.414   9.93e-06         si si
+dic02_bbadC        BARBAKC583_RS07145   -1.399   2.31e-05         si si
+dic22_bbadB        BARBAKC583_RS01505   -1.315     0.0001         si si
+dic09_duf1561      BARBAKC583_RS04340   -1.136    0.00661         si si
+dic16_autoD        BARBAKC583_RS05530   -1.055   0.000619         si no
+dic14_hipB         BARBAKC583_RS07130   -1.013    0.00335         si si
+dic06_lptD         BARBAKC583_RS02440   -0.828   0.000402         si no
+dic10_bbadA        BARBAKC583_RS04425   -0.828    0.00122         si si
+dic13_flgE         BARBAKC583_RS05470   -0.704    0.00446         si no
+dic01_aprI         BARBAKC583_RS00110   -0.152      0.296         no no
+dic08_lysM         BARBAKC583_RS02515   -0.052      0.679         no si
+dic03_hipA         BARBAKC583_RS01620   -0.009      0.968         no si
+dic07_autoA        BARBAKC583_RS02475    0.187      0.573         no no
+dic04_porinaA      BARBAKC583_RS02155    0.212      0.523         no si
+dic12_autoB        BARBAKC583_RS05375    0.270      0.087         no no
+dic20_porinaC      BARBAKC583_RS05925    0.530      0.155         no no
+dic21_autoE        BARBAKC583_RS05535    0.688   3.54e-05         no si
+dic05_tonB         BARBAKC583_RS02220    0.862   1.71e-06         no si
+dic18_porinaB      BARBAKC583_RS05915    1.591   1.55e-12         no si
+
+=== REPRESION FRENTE A SEROREACTIVIDAD ===
+  reactivas con suero de pacientes : 8 reprimidas de 14
+  no reactivas                     : 4 reprimidas de 8
+  Fisher exacto, una cola: p = 0.5464
+  Tabla : /home/hegel/repo_bft/resultados/candidatos/seroreactividad.tsv

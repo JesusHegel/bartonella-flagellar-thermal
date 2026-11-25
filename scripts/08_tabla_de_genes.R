@@ -92,7 +92,7 @@ for (k in c("Pl25", "Pl30", "Pl37", "pH06", "pH07", "pH08")) {
 }
 
 # Resultados de los cuatro contrastes del modelo restringido
-for (ct in list(c("37C_vs_25C", "37vs25"), c("30C_vs_25C", "30vs25"),
+for (ct in list(c("37C_vs_25C", "37vs25"), c("25C_vs_30C", "25vs30"),
                 c("37C_vs_30C", "37vs30"), c("pH6_vs_pH8", "pH6vspH8"))) {
   r <- ed(paste0(ct[1], ".csv")); i <- match(g$transcrito, rownames(r))
   g[[paste0("log2FC_", ct[2])]] <- round(r$log2FoldChange[i], 3)

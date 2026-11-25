@@ -1,0 +1,26 @@
+=== EMPAREJAMIENTO POR SECUENCIA, P35641 CONTRA EL PROTEOMA ===
+proteina           locus                     ident  largo  qcovs    bits    evalue
+WP_005766252.1     BARBAKC583_RS01570      100.000    186    100     376 3.74e-137
+WP_005766417.1     BARBAKC583_RS01950       20.183    109     55    28.1     0.074
+WP_005767101.1     BARBAKC583_RS03905       19.048     84     45    23.1       3.5
+WP_005767566.1     BARBAKC583_RS04965       45.000     20     11    23.1       4.8
+WP_005766706.1     BARBAKC583_RS02695       29.787     47     23    22.3       6.5
+
+Separacion contra el segundo hit: 13.4 veces en bitscore
+ialB publicado = BARBAKC583_RS01570 (WP_005766252.1), 100.0% identidad sobre 186 aa
+
+=== LOS SEIS PARALOGOS DE LA FAMILIA ialB ===
+locus                  ialB  TPM_Pl30  TPM_pH07 |   37vs30     padj |   37vs25     padj | liq/plac     padj
+BARBAKC583_RS01500     no        12.5       9.8 |   -0.124    0.639 |   -1.239  0.00322 |   -0.075    0.813
+BARBAKC583_RS01510     no        24.1      30.7 |   -0.091    0.742 |   -1.097  0.00639 |   +0.212    0.474
+BARBAKC583_RS01570     si      8040.7    9308.2 |   -0.049    0.864 |   +0.391    0.214 |   +0.164    0.592
+BARBAKC583_RS01950     no       812.5     706.1 |   -0.096     0.72 |   +0.248    0.323 |   -0.095     0.74
+BARBAKC583_RS03905     no      6062.3    4670.9 |   -0.212    0.357 |   -0.046     0.82 |   -0.232    0.334
+BARBAKC583_RS06640     no       848.7     813.7 |   +0.244    0.367 |   +0.101    0.763 |   +0.010     0.98
+
+Paralogos con cambio significativo de 30 a 37 C: ninguno
+Coleman y Minnick 2003 reportan caida de ialB de 30 a 37 C en caldo de
+recuperacion, cepa JB584, a los 30 minutos, por proteccion con S1.
+Estos datos son 2 h en agar, cepa KC583, por RNA-seq, y no la reproducen.
+
+Tabla: /home/hegel/repo_bft/resultados/candidatos/ialB_identificacion.csv

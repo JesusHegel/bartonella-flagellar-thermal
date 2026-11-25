@@ -57,7 +57,7 @@ contraste <- function(objeto, a, b) {
 ed <- function(nombre) res("expresion_diferencial", nombre)
 write.csv(contraste(dds,   "Pl37", "Pl25"), ed("37C_vs_25C_modelo_23_muestras.csv"))
 write.csv(contraste(dds12, "Pl37", "Pl25"), ed("37C_vs_25C.csv"))
-write.csv(contraste(dds12, "Pl30", "Pl25"), ed("30C_vs_25C.csv"))
+write.csv(contraste(dds12, "Pl25", "Pl30"), ed("25C_vs_30C.csv"))
 write.csv(contraste(dds12, "Pl37", "Pl30"), ed("37C_vs_30C.csv"))
 write.csv(contraste(dds12, "pH06", "pH08"), ed("pH6_vs_pH8.csv"))
 cat("\nCinco contrastes escritos en", res("expresion_diferencial"), "\n")

@@ -5,13 +5,13 @@ using ntop=500 top features by variance
    figura_3_volcanes_temperatura_y_ph 
    figura_4_flagelares_y_chaperonas 
     medianas de la curva:
-              grupo  t    lfc
-  Flagelar (n = 31) 25  0.000
- Chaperona (n = 14) 25  0.000
-  Flagelar (n = 31) 30 -1.594
- Chaperona (n = 14) 30  0.394
-  Flagelar (n = 31) 37 -1.293
- Chaperona (n = 14) 37  0.839
+              grupo  t    lfc    x
+  Flagelar (n = 31) 25  1.594 24.4
+ Chaperona (n = 14) 25 -0.394 25.6
+  Flagelar (n = 31) 30  0.000 29.4
+ Chaperona (n = 14) 30  0.000 30.6
+  Flagelar (n = 31) 37  0.141 36.4
+ Chaperona (n = 14) 37  0.202 37.6
    figura_5_red_string 
     red:  163 genes con al menos una arista; 697 aristas
    figura_6_panel_genero 
