@@ -27,8 +27,10 @@ cultivo, lo que motiva restringir el modelo a un único tipo de matriz.
 barra es una muestra, identificada por su condición y su número de acceso en el
 SRA, y el color indica la matriz de cultivo con la misma clave que en A. Las
 muestras aparecen separadas según hayan entrado en el modelo o hayan sido
-excluidas. La línea discontinua marca el umbral de dos millones de lecturas
-asignadas, uno de los tres criterios de selección descritos en M3.
+excluidas. La línea discontinua situada en dos millones de lecturas es una
+referencia visual y no un umbral de selección: una de las muestras retenidas
+queda por debajo de ella. La selección se hizo por condición, según se describe
+en M3.
 
 ## Figura 2. El efecto es específico de la temperatura y el pH no lo reproduce
 

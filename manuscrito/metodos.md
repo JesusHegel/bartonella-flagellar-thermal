@@ -5,19 +5,51 @@ Toda cifra citada aquí debe existir en CIFRAS_CONFIRMADAS.md.
 
 ## M3. Control de calidad y selección de muestras
 
-PENDIENTE.
+El BioProject reúne 23 corridas repartidas en diez condiciones de cultivo. El
+modelo se restringió a las doce corridas de las seis condiciones que componen
+las dos series controladas: la serie de temperatura en placa, con 25, 30 y
+37 °C, y la serie de pH en caldo, con pH 6,0, 7,4 y 8,2. La selección se hizo
+por condición y no mediante ningún umbral aplicado a corridas individuales. El
+diseño resultante tiene dos réplicas biológicas por condición, que es el mínimo
+con el que el modelo puede estimar la dispersión.
 
-Tres criterios, por ese orden: matriz de cultivo, centro de secuenciación y
-profundidad. Mencionar que el diseño queda en dos réplicas biológicas por
-condición.
+Las once corridas restantes quedaron fuera por dos motivos distintos. Tres de
+ellas, las de la condición de placa con atmósfera sanguínea, corresponden a una
+condición que no pertenece a ninguna de las dos series, pese a tener una
+profundidad comparable a la de las retenidas. Las ocho restantes proceden de
+matrices de cultivo diferentes, sangre humana y células endoteliales, se
+separan del resto a lo largo del primer componente principal (Figura 1A) y
+presentan además fracciones muy bajas de lecturas asignadas a secuencias
+codificantes bacterianas, con medianas de 4,0, 5,5 y 0,34 por ciento frente a
+valores de 28 a 55 por ciento en las condiciones retenidas (Figura 1B).
+
+Mezclar matrices en un mismo modelo habría confundido el efecto de la
+temperatura con el del soporte de cultivo, que es la fuente de variación
+dominante en estos datos.
 
 ## M4. Conjunto flagelar y categorías declaradas a priori
 
-PENDIENTE.
+El conjunto flagelar se fijó antes de examinar ningún dato de expresión. Se
+obtuvo a partir del archivo de anotación del genoma de referencia, sin otra
+entrada que ese archivo, seleccionando las secuencias codificantes cuyo
+producto anotado contiene alguno de los términos flagell, chemotax, hook,
+motility o basal body, sin distinguir mayúsculas de minúsculas. El resultado
+son 31 secuencias codificantes, todas ellas componentes del aparato flagelar.
+La única que entró por el término de quimiotaxis es la proteína MotC, que forma
+parte del motor flagelar.
 
-Lo esencial: el conjunto de 31 genes y las categorías se definieron por
-palabras clave sobre el producto anotado antes de mirar ningún resultado de
-expresión. Es la declaración previa lo que da valor al resto.
+Veintinueve de los 31 genes se sitúan en una región contigua de unas 45
+kilobases, entre las posiciones 1 154 995 y 1 199 410 del cromosoma. Los dos
+restantes son FliO, a 876 kilobases, y la flagelina, a 1 077 kilobases.
+
+Las demás categorías funcionales se definieron del mismo modo, por palabras
+clave sobre el producto anotado y antes de mirar ningún resultado: ribosoma,
+chaperona, transportador ABC, hierro y hemo, traducción e hipotética. Las
+definiciones residen en un único archivo del repositorio, de manera que el
+análisis de enriquecimiento y la tabla de genes emplean exactamente la misma
+asignación. La categoría de chaperonas reúne 15 genes, uno de los cuales, FlgA,
+pertenece también al conjunto flagelar; en las comparaciones entre ambos grupos
+se excluye, de modo que esas comparaciones usan 14 chaperonas.
 
 ## M5. Expresión diferencial y contrastes
 
@@ -54,9 +86,19 @@ como control de especificidad y se muestra en la Figura 2B.
 
 ## M6. Enriquecimiento
 
-PENDIENTE.
+El enriquecimiento funcional se evaluó sobre el contraste de 37 frente a 25 °C.
+El universo lo forman las proteínas no redundantes con resultado en DESeq2, en
+total 1 138 identificadores, de los cuales 200 resultaron inducidos y 278
+reprimidos con valor q inferior a 0,05.
 
-Prueba hipergeométrica. El análisis con fgsea pasa a material suplementario.
+Se aplicó una prueba hipergeométrica a cada una de las siete categorías, por
+separado para genes inducidos y para genes reprimidos, y los valores p
+obtenidos se corrigieron por el procedimiento de Benjamini y Hochberg.
+
+Como segundo método, independiente de cualquier umbral de significancia, se
+aplicó fgsea sobre el ordenamiento completo de los genes por logaritmo del
+cambio, con un tamaño mínimo de categoría de tres genes, 100 000 permutaciones
+y semilla fijada en 42. Sus resultados figuran en el material suplementario.
 
 ## M7. Genómica comparada
 
