@@ -95,9 +95,9 @@ ningún gen cambia de significativo a no significativo (ver
 Los scripts 06 y 07 descargan proteomas del NCBI, así que necesitan internet.
 Las figuras se revisan a la vista y no se comparan por md5: en otra computadora
 cambian las fuentes y el dibujo varía un poco aunque los datos sean los mismos.
-La figura 5 puede variar incluso entre dos corridas en la misma computadora:
-ggrepel coloca algunas etiquetas en otra posición. Los nodos, las aristas y la
-disposición de la red son siempre los mismos.
+En una misma computadora, en cambio, las seis figuras sí deben salir idénticas
+entre corridas. Si la 5 o la 6 cambian, avisa: eso se arregló el 29 de noviembre
+de 2026 y volvería a ser un defecto.
 
 **Qué enviar a Hegel:** la salida completa de la pantalla y la carpeta
 `registros/`.

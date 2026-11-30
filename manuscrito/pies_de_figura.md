@@ -96,6 +96,4 @@ PENDIENTE.
 
 ## Suplementaria S2. Red de interacciones funcionales
 
-PENDIENTE. Advertencia: esta figura todavía no se redibuja igual dos veces, por
-una inestabilidad en la colocación de las etiquetas. La red en sí es
-determinista. Hay que resolverlo antes de enviar.
+PENDIENTE.

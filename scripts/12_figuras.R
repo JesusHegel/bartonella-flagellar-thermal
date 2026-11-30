@@ -290,16 +290,20 @@ f5 <- ggplot() +
                   max.overlaps = Inf, box.padding = 0.15, min.segment.length = 0.2, seed = 42,
                   max.time = Inf, max.iter = 10000) +  # sin techo de reloj: el corte es solo
                   # por iteraciones
-  # ADVERTENCIA: la figura 5 NO es reproducible todavia. ggrepel 0.9.8 alterna
-  # entre dos colocaciones de etiquetas (md5 d682f041 y 004a8031, comprobado en
-  # varias corridas el 25 de noviembre de 2026). La red si es determinista:
-  # igraph con set.seed(42) y layout_with_fr da coordenadas identicas en 3 de 3
-  # corridas (suma 1386.954249696907), asi que la causa esta en ggrepel y no en
-  # igraph. Pendiente de resolver. Los datos de la figura son correctos, solo
-  # varia la posicion de algunas etiquetas.
-  scale_fill_manual(values = c(Flagelar = FLAG, Chaperona = CHAP, "Otro reprimido" = GRIS_O, "Otro inducido" = GRIS), name = NULL) +
-  scale_shape_manual(values = c(Flagelar = 25, Chaperona = 24, "Otro reprimido" = 25, "Otro inducido" = 24), name = NULL) +
-  scale_alpha_continuous(range = c(0.15, 0.7), name = "Puntaje STRING") +
+  # Esta figura no era reproducible hasta el 29 de noviembre de 2026, y la causa
+  # no era ggrepel como se creyo al principio. Es que ggplot2 no fija el orden de
+  # las dos leyendas, que intercambiaban su posicion entre corridas. Se comprobo
+  # asi: la red da coordenadas identicas en 10 de 10 corridas; quitar ggrepel no
+  # elimina la variacion; el pdf cambia a la vez que el png, luego es contenido y
+  # no compresion; y la comparacion pixel a pixel de las dos versiones muestra que
+  # la unica zona que cambia es la leyenda. Lo arregla el argumento order de los
+  # guide_legend de aqui abajo, que no debe quitarse.
+  scale_fill_manual(values = c(Flagelar = FLAG, Chaperona = CHAP, "Otro reprimido" = GRIS_O, "Otro inducido" = GRIS), name = NULL,
+                    guide = guide_legend(order = 1)) +
+  scale_shape_manual(values = c(Flagelar = 25, Chaperona = 24, "Otro reprimido" = 25, "Otro inducido" = 24), name = NULL,
+                     guide = guide_legend(order = 1)) +
+  scale_alpha_continuous(range = c(0.15, 0.7), name = "Puntaje STRING",
+                         guide = guide_legend(order = 2)) +
   coord_equal() + theme_void(base_size = 8) +
   theme(legend.position = "bottom", legend.text = element_text(size = 7, colour = TINTA2),
         legend.title = element_text(size = 7), plot.margin = margin(6, 6, 6, 6))
@@ -366,8 +370,9 @@ f6 <- ggplot(pan, aes(x, y)) +
            size = 1.9, colour = EJE, hjust = 0) +
   geom_point(data = pan[pan$paraloga, ], aes(shape = "Acierto parálogo (no recíproco)"), size = 1.6, stroke = 0.5, colour = TINTA2) +
   scale_fill_gradient(low = "#cde2fb", high = "#0d366b", limits = c(20, 100), na.value = "#f4f3f1",
-                      name = "Identidad (%)\ndel ortólogo recíproco") +
-  scale_shape_manual(values = 4, name = NULL) +
+                      name = "Identidad (%)\ndel ortólogo recíproco",
+                      guide = guide_colourbar(order = 1)) +
+  scale_shape_manual(values = 4, name = NULL, guide = guide_legend(order = 2)) +
   scale_x_continuous(breaks = seq_len(nrow(fl)), labels = fl$nombre,
                      expand = expansion(add = c(0.6, 0.6))) +
   scale_y_continuous(breaks = NE + 1 - seq_len(NE),

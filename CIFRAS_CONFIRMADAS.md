@@ -926,16 +926,37 @@ monótona, no por la magnitud de la mediana de las chaperonas.
 **Figura 5.** De los 195 genes con cambio mayor a 2 veces e identificador en
 STRING (sección 14), se dibujan los **163 con al menos una arista**; **697
 aristas** con puntaje combinado ≥ 0,4. Disposición de Fruchterman-Reingold con
-semilla 42, idéntica en cada corrida. Las etiquetas (ggrepel 0.9.8) variaban
-entre corridas pese a `seed = 42`: en 12 corridas seguidas salieron dos
-versiones (5 y 7), con la misma disposición de la red.
+semilla 42, idéntica en cada corrida.
 
-**Causa, hallada el 12-11-2026: `max.time = 60`.** ggrepel corta con lo primero
-que se cumpla entre reloj e iteraciones, de modo que el límite de tiempo caía en
-una iteración distinta según la carga de la máquina. Con `max.time = Inf` el
-corte depende solo de `max.iter` y dos corridas seguidas dan md5 idéntico en PNG
-y en PDF, sin costo de tiempo (11,7 s el script completo). El comentario que
-acompañaba al código afirmaba que terminaba por iteraciones, sin comprobarlo.
+**La figura no se redibujaba igual dos veces, y encontrar la causa costó tres
+semanas porque las dos primeras explicaciones eran falsas.** Queda escrito el
+recorrido entero, porque el error fue de método y conviene no repetirlo.
+
+Primera explicación, 12 de noviembre de 2026, equivocada. Se atribuyó a
+`max.time = 60` en ggrepel, que cortaría en una iteración distinta según la
+carga de la máquina. Se puso `max.time = Inf`, dos corridas seguidas dieron md5
+idéntico y se dio por resuelto. Dos corridas no prueban nada cuando el resultado
+alterna entre dos valores: es tirar una moneda y salir cara dos veces.
+
+Segunda explicación, 25 de noviembre de 2026, también equivocada. Se comprobó
+que la figura seguía variando y se culpó a ggrepel, descartando igraph porque
+tres corridas del cálculo de la red habían dado coordenadas idénticas. El mismo
+error de muestreo, con tres corridas en lugar de dos.
+
+**Causa real, 29 de noviembre de 2026: ggplot2 no fija el orden de las dos
+leyendas de la figura**, que intercambiaban su posición entre corridas. Las
+pruebas que lo establecen:
+
+| Prueba | Resultado |
+|---|---|
+| Cálculo de la red sin dibujar, 10 corridas | Coordenadas idénticas. igraph es determinista |
+| ggrepel sustituido por `geom_text`, 4 corridas | Sigue variando. No era ggrepel |
+| md5 del PDF junto al del PNG, 8 corridas | Cambian emparejados. Es contenido, no compresión |
+| Comparación píxel a píxel de las dos versiones | La única zona que cambia es la leyenda |
+| Qué figuras variaban, de las seis | Solo la 5 y la 6, las únicas con dos leyendas |
+
+Arreglo: `guide_legend(order = ...)` explícito en cada escala de las figuras 5 y
+6. Con eso, **10 corridas seguidas dan md5 idéntico en las dos figuras**.
 
 ---
 
