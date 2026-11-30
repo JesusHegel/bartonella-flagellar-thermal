@@ -310,10 +310,20 @@ cat("    red: ", nrow(nod), "genes con al menos una arista;", nrow(ari), "arista
 # Solo cuentan los ortologos reciprocos (script 06, busqueda de vuelta en KC583).
 # Un acierto cuya mejor coincidencia de vuelta es otra proteina de KC583 es una
 # paraloga: se marca con una cruz y no se cuenta.
+#
+# El arbol es la topologia publicada por Harms et al. 2017 (Genome Biol Evol
+# 9:761-776, figura 1), recortada a las siete especies del panel. No es un
+# resultado de este trabajo, y por eso se dibuja como cladograma, sin longitudes
+# de rama: lo que se toma prestado es el orden de ramificacion y no las
+# distancias. Se dibuja dentro del mismo panel que el mapa, en coordenadas x
+# negativas, para que las puntas queden alineadas con las filas sin depender de
+# ningun paquete de composicion de figuras.
 pn  <- read.delim(res("genomica_comparada", "panel_genero_blastp.tsv"), header = FALSE, col.names = c("wp", "especie", "ident"))
 vu  <- read.delim(res("genomica_comparada", "panel_genero_busqueda_de_vuelta.tsv"), stringsAsFactors = FALSE)
 fl  <- g[g$flagelar, ]; fl <- fl[order(fl$locus), ]
-esp <- c("bacilliformis", "ancashensis", "clarridgeiae", "schoenbuchensis", "tribocorum", "quintana", "henselae")
+esp <- c("bacilliformis", "ancashensis", "schoenbuchensis", "clarridgeiae",
+         "henselae", "quintana", "tribocorum")      # orden del arbol, de L1 a L4
+lin <- c("L1", "L1", "L2", "L3", "L4", "L4", "L4")
 pan <- expand.grid(wp = fl$proteina, especie = esp, stringsAsFactors = FALSE)
 k   <- match(paste(pan$wp, pan$especie), paste(vu$proteina_kc583, vu$especie))
 pan$reciproco <- ifelse(pan$especie == "bacilliformis", !is.na(match(pan$wp, pn$wp[pn$especie == "bacilliformis"])),
@@ -322,19 +332,50 @@ pan$paraloga  <- !is.na(k) & vu$reciproco[k] %in% "no"
 pan$ident <- ifelse(pan$especie == "bacilliformis", pn$ident[match(paste(pan$wp, pan$especie), paste(pn$wp, pn$especie))],
                     vu$identidad[k])
 pan$ident[!pan$reciproco] <- NA
-pan$nombre <- factor(fl$nombre[match(pan$wp, fl$proteina)], levels = fl$nombre)
 cuenta <- tapply(pan$reciproco, pan$especie, sum)
-pan$especie <- factor(paste0("B. ", pan$especie, "  (", cuenta[pan$especie], "/", nrow(fl), ")"),
-                      levels = rev(paste0("B. ", esp, "  (", cuenta[esp], "/", nrow(fl), ")")))
-f6 <- ggplot(pan, aes(nombre, especie)) +
-  geom_tile(aes(fill = ident), colour = "white", linewidth = 0.5) +
+
+# Coordenadas continuas. La fila 1 va arriba, de ahi el y = NE + 1 - fila.
+NE   <- length(esp)
+fila <- function(e) match(e, esp)
+pan$x <- match(pan$wp, fl$proteina)
+pan$y <- NE + 1 - fila(pan$especie)
+
+# Cladograma: (L1, (L2, (L3, L4))), con henselae y quintana hermanas en L4.
+AX0 <- -10.5; AX1 <- -1.5                     # raiz y puntas, en x de los datos
+xa  <- function(p) AX0 + p * (AX1 - AX0)
+ar  <- NULL
+rama <- function(xp, hijos, xh) {             # hijos y xh, uno por descendiente
+  ar <<- rbind(ar,
+    data.frame(x = xa(xp), xf = xa(xp), y = min(hijos), yf = max(hijos)),
+    data.frame(x = xa(xp), xf = xa(xh), y = hijos,      yf = hijos))
+  mean(range(hijos))
+}
+y_hq  <- rama(0.80, c(fila("henselae"), fila("quintana")),         c(1.00, 1.00))
+y_l4  <- rama(0.60, c(y_hq, fila("tribocorum")),                   c(0.80, 1.00))
+y_l34 <- rama(0.40, c(fila("clarridgeiae"), y_l4),                 c(1.00, 0.60))
+y_l1  <- rama(0.60, c(fila("bacilliformis"), fila("ancashensis")), c(1.00, 1.00))
+y_res <- rama(0.20, c(fila("schoenbuchensis"), y_l34),             c(1.00, 0.40))
+invisible(rama(0.00, c(y_l1, y_res), c(0.60, 0.20)))
+ar$y <- NE + 1 - ar$y; ar$yf <- NE + 1 - ar$yf
+
+f6 <- ggplot(pan, aes(x, y)) +
+  geom_tile(aes(fill = ident), width = 1, height = 1, colour = "white", linewidth = 0.5) +
+  geom_segment(data = ar, aes(x = x, xend = xf, y = y, yend = yf), inherit.aes = FALSE,
+               colour = TINTA2, linewidth = 0.35, lineend = "round") +
+  annotate("text", x = AX1 + 0.4, y = NE + 1 - seq_len(NE), label = lin,
+           size = 1.9, colour = EJE, hjust = 0) +
   geom_point(data = pan[pan$paraloga, ], aes(shape = "Acierto parálogo (no recíproco)"), size = 1.6, stroke = 0.5, colour = TINTA2) +
   scale_fill_gradient(low = "#cde2fb", high = "#0d366b", limits = c(20, 100), na.value = "#f4f3f1",
                       name = "Identidad (%)\ndel ortólogo recíproco") +
   scale_shape_manual(values = 4, name = NULL) +
+  scale_x_continuous(breaks = seq_len(nrow(fl)), labels = fl$nombre,
+                     expand = expansion(add = c(0.6, 0.6))) +
+  scale_y_continuous(breaks = NE + 1 - seq_len(NE),
+                     labels = paste0("B. ", esp, "  (", cuenta[esp], "/", nrow(fl), ")"),
+                     expand = expansion(add = c(0.6, 0.6))) +
   labs(x = NULL, y = NULL) + tema +
   theme(axis.line = element_blank(), axis.ticks = element_blank(),
         axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 6),
         axis.text.y = element_text(face = "italic", size = 7), legend.position = "right",
         legend.title = element_text(size = 7), legend.text = element_text(size = 6.5))
-guardar(f6, "figura_6_panel_genero", 180, 62)
+guardar(f6, "figura_6_panel_genero", 180, 70)

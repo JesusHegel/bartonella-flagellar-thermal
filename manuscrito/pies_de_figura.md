@@ -66,7 +66,8 @@ de 30 °C es la referencia y toma por construcción el valor cero.
 
 Topología del género tomada de Harms y colaboradores (2017), recortada a las
 siete especies del panel y conservando sus relaciones y la asignación de
-linajes L1 a L4. El árbol no es un resultado de este trabajo.
+linajes L1 a L4, que son los que define esa misma publicación. El árbol no es
+un resultado de este trabajo.
 
 Sobre esa topología, cada celda indica si la proteína flagelar de *Bartonella
 bacilliformis* KC583 señalada en abscisas tiene un ortólogo recíproco en la
