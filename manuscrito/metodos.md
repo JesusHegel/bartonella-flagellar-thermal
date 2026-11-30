@@ -13,15 +13,42 @@ por condición y no mediante ningún umbral aplicado a corridas individuales. El
 diseño resultante tiene dos réplicas biológicas por condición, que es el mínimo
 con el que el modelo puede estimar la dispersión.
 
-Las once corridas restantes quedaron fuera por dos motivos distintos. Tres de
-ellas, las de la condición de placa con atmósfera sanguínea, corresponden a una
-condición que no pertenece a ninguna de las dos series, pese a tener una
-profundidad comparable a la de las retenidas. Las ocho restantes proceden de
-matrices de cultivo diferentes, sangre humana y células endoteliales, se
-separan del resto a lo largo del primer componente principal (Figura 1A) y
-presentan además fracciones muy bajas de lecturas asignadas a secuencias
-codificantes bacterianas, con medianas de 4,0, 5,5 y 0,34 por ciento frente a
-valores de 28 a 55 por ciento en las condiciones retenidas (Figura 1B).
+Tres observaciones independientes respaldan esa partición.
+
+La primera procede del estudio original. El ARN de las seis condiciones
+retenidas se secuenció en el Yale Center for Genomic Analysis y el de las
+cuatro restantes en GENEWIZ. El corte entre ambos centros coincide exactamente
+con el corte entre las doce corridas retenidas y las once excluidas, de modo
+que el modelo queda libre de efecto de lote por centro de secuenciación. Las
+corridas excluidas difieren además en el tratamiento previo del ARN: las de
+células endoteliales y sangre se enriquecieron en ARN microbiano y las de
+sangre se deplecionaron de globina.
+
+La segunda es el contenido de adaptadores de las lecturas sin recortar, que son
+las que entran a la cuantificación. Es el único módulo del control de calidad
+que reproduce esa misma partición sin una sola excepción: los 24 archivos de
+las doce corridas retenidas lo superan y los 22 archivos de las once excluidas
+lo incumplen o reciben advertencia. Es la consecuencia esperable de dos
+preparaciones de biblioteca independientes.
+
+La tercera es la matriz de cultivo. Ocho de las once corridas excluidas
+proceden de sangre humana o de células endoteliales, se separan del resto a lo
+largo del primer componente principal (Figura 1A) y presentan fracciones muy
+bajas de lecturas asignadas a secuencias codificantes bacterianas, con medias
+del 4,6 y del 0,3 por ciento frente al 38,3 por ciento de las condiciones en
+placa y caldo (Figura 1B). Las tres corridas restantes, las de placa con
+atmósfera sanguínea, tienen una profundidad incluso superior a la de las
+retenidas, del 45,5 por ciento, y quedan fuera únicamente porque su condición
+no pertenece a ninguna de las dos series.
+
+Conviene precisar qué significa aquí superar el control de calidad. Las doce
+corridas del modelo superan los módulos de calidad por base, calidad por
+secuencia, contenido de N y contenido de adaptadores, pero no los de contenido
+por base, niveles de duplicación y contenido de GC por secuencia. Estas tres
+discrepancias son conocidas y esperables en datos de RNA-seq, y se atribuyen al
+cebado no aleatorio al inicio de la lectura, a la presencia de transcritos muy
+abundantes y a que la composición de bases del transcriptoma no coincide con la
+del genoma.
 
 Mezclar matrices en un mismo modelo habría confundido el efecto de la
 temperatura con el del soporte de cultivo, que es la fuente de variación
