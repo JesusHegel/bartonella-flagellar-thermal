@@ -20,7 +20,7 @@ DIR_FIG = _v("DIR_FIG", "figuras")
 
 SUBCARPETAS = ["anotacion", "expresion_diferencial", "enriquecimiento", "robustez",
                "muestras", "genomica_comparada", "genes", "string", "candidatos",
-               "condiciones", "exploratorio"]
+               "condiciones", "exploratorio", "suplementario"]
 for _d in [os.path.join(RAIZ, DIR_RES, _s) for _s in SUBCARPETAS] + \
           [os.path.join(RAIZ, DIR_INT), os.path.join(RAIZ, DIR_FIG)]:
     os.makedirs(_d, exist_ok=True)

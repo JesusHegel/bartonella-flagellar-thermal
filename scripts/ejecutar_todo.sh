@@ -59,6 +59,7 @@ correr 14_exploratorio_sangre.py
 correr 15_seroreactividad.py
 correr 16_solido_vs_liquido.R
 correr 17_ialb.py
+correr 18_tablas_suplementarias.py
 
 Rscript -e 'suppressMessages({library(tximport); library(DESeq2); library(ashr); library(fgsea); library(ggplot2); library(igraph); library(ggrepel)}); sessionInfo()' > "$DIR_REG/versiones_R.txt" 2>&1
 { salmon --version; prefetch --version; blastp -version | head -1; RNAfold --version; datasets --version; python3 --version; } \

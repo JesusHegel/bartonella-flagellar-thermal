@@ -1,0 +1,24 @@
+Corrida (SRA),Condicion,Matriz de cultivo,Pares de lecturas procesados,Asignadas a CDS,% asignadas a CDS,% asignadas al senuelo,En el modelo,Motivo
+SRR12653236,Pl25,placa / caldo,3925147,1632850,41.6,50.3,TRUE,serie de temperatura
+SRR12653240,Pl25,placa / caldo,14304227,7889918,55.16,41.38,TRUE,serie de temperatura
+SRR12653239,Pl30,placa / caldo,2786511,1040336,37.33,54.87,TRUE,serie de temperatura
+SRR12653245,Pl30,placa / caldo,19424593,7315694,37.66,55.31,TRUE,serie de temperatura
+SRR12653253,Pl37,placa / caldo,14571581,6434736,44.16,50.07,TRUE,serie de temperatura
+SRR12653254,Pl37,placa / caldo,10755965,4169634,38.77,56.87,TRUE,serie de temperatura
+SRR12653241,pH06,placa / caldo,17677995,7546712,42.69,52.92,TRUE,serie de pH
+SRR12653243,pH06,placa / caldo,18947385,7783637,41.08,54.57,TRUE,serie de pH
+SRR12653242,pH07,placa / caldo,17494614,4931575,28.19,63.78,TRUE,serie de pH
+SRR12653250,pH07,placa / caldo,19615158,4765745,24.3,69.84,TRUE,serie de pH
+SRR12653247,pH08,placa / caldo,19928370,6780076,34.02,59.95,TRUE,serie de pH
+SRR12653255,pH08,placa / caldo,14899375,5162312,34.65,53.25,TRUE,serie de pH
+SRR12653246,PlBG,placa + atmosfera sanguinea,8451630,3650196,43.19,40.22,FALSE,no pertenece a las series de temperatura ni de pH
+SRR12653248,PlBG,placa + atmosfera sanguinea,6899648,3257434,47.21,39.7,FALSE,no pertenece a las series de temperatura ni de pH
+SRR12653249,PlBG,placa + atmosfera sanguinea,7066188,3249419,45.99,39.24,FALSE,no pertenece a las series de temperatura ni de pH
+SRR12653234,HB37,sangre humana,11026685,440904,4,64.8,FALSE,matriz distinta (separada en PC1) y pocas lecturas asignadas a CDS
+SRR12653237,HB37,sangre humana,12417343,391872,3.16,61.78,FALSE,matriz distinta (separada en PC1) y pocas lecturas asignadas a CDS
+SRR12653238,HB37,sangre humana,10341147,471162,4.56,65.85,FALSE,matriz distinta (separada en PC1) y pocas lecturas asignadas a CDS
+SRR12653244,HBBG,sangre humana,14039393,883392,6.29,58.96,FALSE,matriz distinta (separada en PC1) y pocas lecturas asignadas a CDS
+SRR12653251,HBBG,sangre humana,4974188,207630,4.17,55.96,FALSE,matriz distinta (separada en PC1) y pocas lecturas asignadas a CDS
+SRR12653252,HBBG,sangre humana,8952548,491549,5.49,64.38,FALSE,matriz distinta (separada en PC1) y pocas lecturas asignadas a CDS
+SRR12653235,HUVE,celulas endoteliales,17414885,59457,0.34,1.04,FALSE,matriz distinta (separada en PC1) y pocas lecturas asignadas a CDS
+SRR12653256,HUVE,celulas endoteliales,20759346,45186,0.22,0.79,FALSE,matriz distinta (separada en PC1) y pocas lecturas asignadas a CDS
