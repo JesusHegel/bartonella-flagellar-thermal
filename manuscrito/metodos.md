@@ -60,8 +60,31 @@ Prueba hipergeométrica. El análisis con fgsea pasa a material suplementario.
 
 ## M7. Genómica comparada
 
-PENDIENTE.
+La conservación del aparato flagelar en el género se evaluó sobre siete
+especies: *Bartonella bacilliformis* KC583, que es la cepa de referencia y
+figura como control, *B. ancashensis*, *B. clarridgeiae*, *B. schoenbuchensis*,
+*B. tribocorum*, *B. quintana* y *B. henselae*.
 
-Siete especies del género, ortología por mejor coincidencia recíproca con
-búsqueda de vuelta contra KC583, los aciertos parálogos se marcan y no se
-cuentan.
+La ortología se estableció por mejor coincidencia recíproca. Para cada una de
+las 31 proteínas del conjunto flagelar de KC583 se buscaron sus coincidencias
+en el proteoma de cada especie mediante BLASTP, con un valor esperado máximo de
+1e-5 y conservando un único alineamiento por par de secuencias. A continuación
+se realizó la búsqueda de vuelta de cada acierto contra el proteoma de KC583
+con los mismos criterios. Se consideró ortólogo únicamente aquel acierto cuya
+mejor coincidencia de vuelta, por puntuación de bits, era la proteína de
+partida. Los aciertos cuya búsqueda de vuelta recuperaba una proteína distinta
+de KC583 se clasificaron como parálogos, se señalan en la figura y no se
+contabilizan.
+
+En ambas direcciones se recuperaron las cinco mejores coincidencias y la mejor
+se seleccionó después por puntuación de bits, en lugar de solicitar a BLASTP un
+único acierto, porque la opción que limita la salida a una sola secuencia no
+garantiza que la devuelta sea la de mayor puntuación.
+
+La topología sobre la que se representan los resultados procede de la filogenia
+del género publicada por Harms y colaboradores (2017), construida por máxima
+verosimilitud a partir del alineamiento concatenado de 509 genes del núcleo de
+29 genomas del género y cinco especies externas, con RAxML bajo un modelo GTR+G
+y 100 réplicas de arranque. Se recortó a las siete especies del panel
+conservando sus relaciones y la asignación de linajes L1 a L4. No se construyó
+ninguna filogenia nueva en este trabajo.

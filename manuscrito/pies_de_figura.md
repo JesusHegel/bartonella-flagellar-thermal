@@ -62,17 +62,30 @@ de 30 °C es la referencia y toma por construcción el valor cero.
 
 ## Figura 4. Conservación del aparato flagelar en el género Bartonella
 
-PENDIENTE: falta montar el árbol filogenético publicado sobre el panel. Lo que
-sigue es el pie del panel tal como está hoy.
+Topología del género tomada de Harms y colaboradores (2017), recortada a las
+siete especies del panel y conservando sus relaciones y la asignación de
+linajes L1 a L4. El árbol no es un resultado de este trabajo.
 
-Cada celda indica si la proteína flagelar de *Bartonella bacilliformis* KC583
-señalada en abscisas tiene un ortólogo recíproco en la especie señalada en
-ordenadas, y el color indica el porcentaje de identidad de ese ortólogo. Las
-celdas en gris indican ausencia de ortólogo recíproco. Las cruces señalan
-aciertos cuya mejor coincidencia de vuelta corresponde a otra proteína de
-KC583, es decir parálogos, que no se contabilizan. Entre paréntesis, junto al
-nombre de cada especie, figura el número de las 31 proteínas con ortólogo
-recíproco.
+Sobre esa topología, cada celda indica si la proteína flagelar de *Bartonella
+bacilliformis* KC583 señalada en abscisas tiene un ortólogo recíproco en la
+especie señalada en ordenadas, y el color indica el porcentaje de identidad de
+ese ortólogo. Las celdas en gris indican ausencia de ortólogo recíproco. Las
+cruces señalan aciertos cuya mejor coincidencia de vuelta corresponde a otra
+proteína de KC583, es decir parálogos, que no se contabilizan. Entre
+paréntesis, junto al nombre de cada especie, figura el número de las 31
+proteínas con ortólogo recíproco.
+
+Las cuatro especies de los linajes L1 a L3 conservan las 31 proteínas, si
+bien la fila de *B. bacilliformis* KC583 corresponde a la comparación de las
+proteínas consulta consigo mismas y figura como control. Las tres
+del linaje L4 conservan una sola, FliO, con identidades entre 45 y 49 por
+ciento y cobertura completa. El único otro acierto en esas tres especies recae
+sobre FliI, la ATPasa de exportación flagelar, y se descarta por el criterio
+recíproco: su búsqueda de vuelta en KC583 recupera la subunidad beta de la ATP
+sintasa F0F1 y no FliI, con identidad cercana al 30 por ciento y cobertura
+parcial. FliI pertenece a la familia de ATPasas que incluye esa subunidad, de
+modo que el acierto refleja homología de familia y no conservación del aparato
+flagelar.
 
 ## Suplementaria S1. Flujo de trabajo
 
